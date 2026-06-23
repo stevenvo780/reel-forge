@@ -1,0 +1,26 @@
+{
+  "name": "lumen-demo",
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": "waves",
+  "brand": {
+    "bg": "#070b14",
+    "accents": ["#38e0c8", "#2f9bff", "#8a7bff"],
+    "logoText": "L",
+    "wordmark": "Lumen",
+    "tagline": "notes that think",
+    "fontHead": "SpaceGrotesk.ttf",
+    "fontMono": "JetBrainsMono.ttf"
+  },
+  "voice": { "engine": "piper", "voice": "en_US-amy-medium", "lengthScale": 1.06 },
+  "music": {
+    "engine": "musicgen",
+    "prompt": "uplifting minimal electronic, clean bright synth pads, soft pulse, calm and modern, tech product, around 100 bpm",
+    "volume": 0.24
+  },
+  "script": [
+    { "vo": "Your ideas deserve a better home.", "caption": "your ideas, a better <kw>home</kw>", "mode": "intro" },
+    { "vo": "Lumen turns scattered notes into one living workspace.", "caption": "", "mode": "logo" },
+    { "vo": "Capture anything, and let it connect itself.", "caption": "it <kw>connects</kw> itself", "mode": "alive" }
+  ],
+  "outro": { "cta": "lumen.app", "metrics": "" }
+}

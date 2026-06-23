@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reel Forge Configuration",
+  "description": "Configuration schema for generating a reel with reel-forge",
+  "type": "object",
+  "required": ["name", "theme", "brand", "voice", "music", "script", "outro"],
+  "properties": {
+    "name": { "type": "string", "description": "ID of the reel; used to name output files." },
+    "output": {
+      "type": "object",
+      "description": "Video output dimensions and framerate.",
+      "properties": {
+        "width": { "type": "integer", "default": 1080 },
+        "height": { "type": "integer", "default": 1920 },
+        "fps": { "type": "integer", "default": 30 }
+      }
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["constellation", "waves"],
+      "description": "Visual theme to render."
+    },
+    "brand": {
+      "type": "object",
+      "description": "Brand identity settings.",
+      "required": ["bg", "accents", "logoText", "wordmark", "tagline", "fontHead", "fontMono"],
+      "properties": {
+        "bg": { "type": "string", "description": "Background hex color." },
+        "accents": {
+          "type": "array",
+          "description": "Exactly three accent hex colors [primary, secondary, tertiary].",
+          "items": { "type": "string" },
+          "minItems": 3, "maxItems": 3
+        },
+        "logoText": { "type": "string", "description": "Single letter used for the logo tile." },
+        "wordmark": { "type": "string", "description": "Full brand name." },
+        "tagline": { "type": "string", "description": "Brand tagline." },
+        "fontHead": { "type": "string", "description": "Header font filename located in src/scene/fonts (e.g. SpaceGrotesk.ttf)." },
+        "fontMono": { "type": "string", "description": "Monospace font filename located in src/scene/fonts." }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "description": "Voiceover configuration.",
+      "required": ["engine", "voice", "lengthScale"],
+      "properties": {
+        "engine": { "type": "string", "enum": ["piper"] },
+        "voice": { "type": "string", "description": "Piper voice model name (e.g., en_US-amy-medium)." },
+        "lengthScale": { "type": "number", "description": "Pacing multiplier (higher = slower speech, e.g., 1.06)." }
+      }
+    },
+    "music": {
+      "description": "Music generation or a custom file.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["engine", "prompt"],
+          "properties": {
+            "engine": { "type": "string", "enum": ["musicgen"] },
+            "prompt": { "type": "string", "description": "Prompt for MusicGen (genre, instruments, energy, bpm)." },
+            "volume": { "type": "number", "description": "Background bed volume 0.0-1.0.", "default": 0.22, "minimum": 0, "maximum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["file"],
+          "properties": { "file": { "type": "string", "description": "Path to a custom wav/mp3 audio file." } }
+        }
+      ]
+    },
+    "script": {
+      "type": "array",
+      "description": "Script lines (one beat per line).",
+      "items": {
+        "type": "object",
+        "required": ["vo", "caption", "mode"],
+        "properties": {
+          "vo": { "type": "string", "description": "Text spoken by the voiceover." },
+          "caption": { "type": "string", "description": "Kinetic subtitle. Supports simple HTML and <kw>word</kw> for gradient brand highlighting. Empty string hides the caption." },
+          "mode": {
+            "type": "string",
+            "enum": ["intro", "logo", "graph", "flythrough", "ripple", "order", "cameo", "alive"],
+            "description": "Visual beat for this line. The outro (logo + CTA) is automatic after the last line."
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "description": "Optional data used by specific themes (e.g. constellation graph).",
+      "properties": {
+        "clusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "weight"],
+            "properties": {
+              "name": { "type": "string" },
+              "weight": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "cameo": {
+      "description": "Optional product cameo.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["image"],
+          "properties": { "image": { "type": "string", "description": "Path to a static image (e.g. a screenshot)." } }
+        },
+        {
+          "type": "object",
+          "required": ["capture"],
+          "properties": {
+            "capture": {
+              "type": "object",
+              "required": ["url", "emailEnv", "passEnv"],
+              "properties": {
+                "url": { "type": "string" },
+                "emailEnv": { "type": "string", "description": "Env var name holding the login email." },
+                "passEnv": { "type": "string", "description": "Env var name holding the login password." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "outro": {
+      "type": "object",
+      "description": "Final automatic logo + CTA screen.",
+      "required": ["cta", "metrics"],
+      "properties": {
+        "cta": { "type": "string", "description": "Call to action (e.g. agora.elenxos.com)." },
+        "metrics": { "type": "string", "description": "Small footer line (e.g. 14 spaces · 4,300+ documents). Empty to hide." }
+      }
+    }
+  }
+}

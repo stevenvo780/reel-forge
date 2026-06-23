@@ -1,0 +1,12 @@
+node_modules
+.venv/
+tools/
+.work/
+out/
+src/scene/runtime.js
+src/scene/_cameo.png
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store

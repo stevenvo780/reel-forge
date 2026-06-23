@@ -1,0 +1,55 @@
+{
+  "name": "agora",
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": "constellation",
+  "brand": {
+    "bg": "#0a0a0f",
+    "accents": ["#e85d75", "#d94a63", "#9a6cff"],
+    "logoText": "A",
+    "wordmark": "Agora",
+    "tagline": "por Elenxos",
+    "fontHead": "SpaceGrotesk.ttf",
+    "fontMono": "JetBrainsMono.ttf"
+  },
+  "voice": { "engine": "piper", "voice": "en_US-amy-medium", "lengthScale": 1.07 },
+  "music": {
+    "engine": "musicgen",
+    "prompt": "cinematic ambient electronic underscore, dark and elegant, deep warm sub bass, shimmering ethereal synth pads, gentle pulsing arpeggio, slowly building, hopeful and inspiring, modern technology product trailer, spacious reverb, around 90 bpm",
+    "volume": 0.22
+  },
+  "script": [
+    { "vo": "What if philosophy was easier to understand?", "caption": "What if philosophy was easier to <kw>understand</kw>?", "mode": "intro" },
+    { "vo": "Agora is a digital product that makes learning more interactive.", "caption": "", "mode": "logo" },
+    { "vo": "It will help people explore ideas, not just read them.", "caption": "<kw>Explore</kw> ideas —<br>don’t just read them", "mode": "graph" },
+    { "vo": "It is more dynamic than a normal presentation, and more visual than a traditional class.", "caption": "more <kw>dynamic</kw><br>more <kw>visual</kw>", "mode": "flythrough" },
+    { "vo": "If students use Agora, they will learn in a more active way.", "caption": "students learn <kw>actively</kw>", "mode": "ripple" },
+    { "vo": "If teachers use it, they will have a better tool to explain complex topics.", "caption": "explain <kw>complex</kw> topics,<br>clearly", "mode": "order" },
+    { "vo": "For me, Agora is one of the most powerful ways to bring technology and philosophy together.", "caption": "where <kw>technology</kw><br>meets <kw>philosophy</kw>", "mode": "cameo" },
+    { "vo": "Agora will make learning feel alive.", "caption": "learning that feels <kw>alive</kw>", "mode": "alive" }
+  ],
+  "data": {
+    "clusters": [
+      { "name": "Filosofía de la Neurología", "weight": 1504 },
+      { "name": "Tesis-Jacob", "weight": 1201 },
+      { "name": "Universidad General", "weight": 686 },
+      { "name": "Humanizar", "weight": 526 },
+      { "name": "Lógica", "weight": 145 },
+      { "name": "Filosofía de la Ciudad", "weight": 125 },
+      { "name": "Isabel", "weight": 60 },
+      { "name": "Griego", "weight": 53 },
+      { "name": "Platón", "weight": 24 },
+      { "name": "Griego (Juan Fernando)", "weight": 24 },
+      { "name": "Descartes", "weight": 13 },
+      { "name": "Griego I.1", "weight": 9 },
+      { "name": "Cafetería del Caos", "weight": 7 },
+      { "name": "Cambio Climático", "weight": 3 }
+    ]
+  },
+  "cameo": {
+    "capture": { "url": "https://agora.elenxos.com/login", "emailEnv": "AGORA_EMAIL", "passEnv": "AGORA_PASSWORD" }
+  },
+  "outro": {
+    "cta": "agora.elenxos.com",
+    "metrics": "14 spaces · 4,300+ documents · one home"
+  }
+}

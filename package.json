@@ -1,0 +1,14 @@
+{
+  "name": "reel-forge",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "description": "Context-driven generative video reel factory — pass one JSON config, get a vertical reel (WebGL visuals + AI voiceover + AI music).",
+  "license": "MIT",
+  "bin": { "make-reel": "bin/make-reel.mjs" },
+  "scripts": {
+    "make": "node bin/make-reel.mjs",
+    "demo": "xvfb-run -a -s \"-screen 0 1080x1920x24\" node bin/make-reel.mjs configs/demo.json"
+  },
+  "dependencies": { "playwright": "^1.48.0" }
+}
